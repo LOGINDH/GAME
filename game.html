@@ -1,0 +1,39 @@
+<center>
+    <h1>GUESS THE NUMBER</h1>
+    <input id="box">
+    <button onclick="check()">CHECK</button>
+    <p id="guess">YOU ARE WRONG/RIGHT</p>
+    <p id="totalscore">SCORE:10</p>
+    <script>
+        var box=document.getElementById("box")
+        var guess=document.getElementById("guess")
+        var totalscore=document.getElementById("totalscore")
+        var score=10
+        function check(){
+            var boxvalue=Number(box.value)
+            var randomvalue=Math.floor(Math.random()*10)+1
+            if(boxvalue==randomvalue){
+                console.log("RIGHT ANSWER")
+                guess.textContent="RIGHT ANSWER"
+                alert("YOU WON THE ROUND ")
+                score+=1
+                totalscore.textContent="SCORE:"+score+"     CORRECT ANSWER:"+randomvalue
+
+
+            }else{
+                console.log("WRONG ANSWER")
+                guess.textContent="WRONG ANSWER"
+                score-=1
+                totalscore.textContent=score
+                totalscore.textContent="SCORE:"+score+"     CORRECT ANSWER:"+randomvalue
+                if(score==0){
+                    console.log("YOU LOST THE GAME")
+                    alert("YOU LOOSE THE GAME")
+
+                }
+                
+            }
+        }
+
+    </script>
+</center>
