@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess The Number</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .game-card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 320px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            font-size: 24px;
+            color: #333;
+        }
+
+        p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .score-board {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        input {
+            width: 85%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            text-align: center;
+            margin-bottom: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #007bff;
+        }
+
+        button {
+            width: 90%;
+            padding: 10px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .message {
+            margin-top: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            min-height: 24px;
+        }
+
+        .success {
+            color: green;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-card">
+        <h1>Guess The Number</h1>
+        <p>Guess a number between 1 and 10</p>
+        
+        <div class="score-board">
+            Score: <span id="score">10</span>
+        </div>
+
+        <input type="number" id="guessInput" min="1" max="10" placeholder="Enter number (1-10)">
+        <br>
+        <button onclick="checkGuess()">Check Guess</button>
+
+        <div class="message" id="message"></div>
+    </div>
+
+    <script>
+        let score = 10;
+
+        function checkGuess() {
+            let input = document.getElementById("guessInput");
+            let message = document.getElementById("message");
+            let scoreDisplay = document.getElementById("score");
+
+            let userGuess = Number(input.value);
+
+            if (!input.value || userGuess < 1 || userGuess > 10) {
+                message.textContent = "Please enter a number between 1 and 10!";
+                message.className = "message error";
+                return;
+            }
+
+            let randomNumber = Math.floor(Math.random() * 10) + 1;
+
+            if (userGuess === randomNumber) {
+                message.textContent = "You are right! The number was " + randomNumber;
+                message.className = "message success";
+                score = score + 1;
+            } else {
+                message.textContent = "You are wrong! The number was " + randomNumber;
+                message.className = "message error";
+                score = score - 1;
+            }
+
+            scoreDisplay.textContent = score;
+
+            if (score <= 0) {
+                alert("Game Over! Resetting score...");
+                score = 10;
+                scoreDisplay.textContent = score;
+                message.textContent = "";
+            }
+
+            input.value = "";
+        }
+    </script>
+</body>
+</html>
